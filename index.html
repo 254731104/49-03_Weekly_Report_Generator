@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Weekly Report Generator - Status Reports in 30s</title>
+  <meta name="description" content="Turn short notes into polished weekly reports with local writing expansion, role templates, and instant copy or download. Free, no signup.">
+  <link rel="canonical" href="https://weekly-report-generator-tool.com/">
+  <meta property="og:title" content="Free Weekly Report Generator">
+  <meta property="og:description" content="Turn short notes into a polished weekly status report with clear, expanded wording. Free, no signup.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&h=630&fit=crop">
+  <meta property="og:url" content="https://weekly-report-generator-tool.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Weekly Report Generator">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Weekly Report Generator">
+  <meta name="twitter:description" content="Turn short notes into a polished weekly status report with clear, expanded wording. Free, no signup.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&h=600&fit=crop">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4777085562103932" crossorigin="anonymous"></script>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', dark);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com/3.4.1"></script>
+  <script>tailwind.config = { darkMode: 'class', theme: { extend: { colors: { brand: '#0891b2' } } } };</script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Weekly Report Generator",
+        "description": "Free browser-based tool that expands short notes into polished weekly status reports with role-specific wording.",
+        "url": "https://weekly-report-generator-tool.com/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any modern web browser",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this weekly report generator really free?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The tool is free to use, requires no registration, and works entirely in your browser." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use this for my team?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Choose a role template, generate one report per team member, and copy or download each report." }
+          },
+          {
+            "@type": "Question",
+            "name": "What formats can I export to?",
+            "acceptedAnswer": { "@type": "Answer", "text": "You can copy a report to the clipboard, download it as a TXT file, or print it to PDF from your browser." }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the writing expansion work?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Local rules rewrite each short note into a fuller sentence with context and a next step. No data is sent to a server, and you can review the wording before sharing." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .field { width: 100%; padding: 0.75rem 1rem; border-radius: 0.5rem; border: 1px solid #d1d5db; background: #fff; color: #111827; outline: none; }
+    .dark .field { border-color: #475569; background: #1e293b; color: #f1f5f9; }
+    .field:focus { box-shadow: 0 0 0 3px rgba(8,145,178,.25); border-color: #0891b2; }
+    .btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: .5rem; font-weight: 600; transition: .15s; }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 min-h-screen transition-colors">
+  <header class="border-b border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
+      <a href="./index.html" class="text-lg sm:text-xl font-bold text-brand dark:text-cyan-400">Weekly Report Generator</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#features" class="hover:text-brand">Features</a>
+        <a href="#templates" class="hover:text-brand">Templates</a>
+        <a href="#faq" class="hover:text-brand">FAQ</a>
+        <a href="./about.html" class="hover:text-brand">About</a>
+        <a href="./blog/index.html" class="hover:text-brand">Blog</a>
+      </nav>
+      <button onclick="toggleTheme()" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition" aria-label="Toggle dark mode">
+        <i data-lucide="sun" class="hidden dark:block w-5 h-5"></i>
+        <i data-lucide="moon" class="block dark:hidden w-5 h-5"></i>
+      </button>
+    </div>
+    <nav class="md:hidden flex gap-5 overflow-x-auto px-4 py-2 text-sm border-t border-slate-100 dark:border-slate-700" aria-label="Mobile navigation">
+      <a href="#features" class="whitespace-nowrap">Features</a>
+      <a href="#templates" class="whitespace-nowrap">Templates</a>
+      <a href="#faq" class="whitespace-nowrap">FAQ</a>
+      <a href="./about.html" class="whitespace-nowrap">About</a>
+      <a href="./blog/index.html" class="whitespace-nowrap">Blog</a>
+    </nav>
+  </header>
+
+  <section class="max-w-6xl mx-auto px-4 py-16 sm:py-20 text-center">
+    <p class="text-sm font-semibold uppercase tracking-widest text-brand mb-3">Free tool - no signup</p>
+    <h1 class="text-4xl md:text-5xl font-bold mb-6">Weekly Report Generator</h1>
+    <p class="text-lg md:text-xl text-slate-600 dark:text-slate-400 mb-8 max-w-2xl mx-auto">Turn scattered notes into a professional weekly status report. Short bullets are rewritten into clear sentences, ready to share.</p>
+    <a href="#generator" class="btn bg-brand hover:bg-cyan-700 text-white px-8 text-lg"><i data-lucide="sparkles" class="w-5 h-5"></i> Start Generating</a>
+    <div class="flex flex-wrap justify-center gap-2 mt-6">
+      <button onclick="sharePage('twitter')" class="btn px-4 text-sm bg-sky-600 hover:bg-sky-700 text-white"><i data-lucide="share-2" class="w-4 h-4"></i> Share on X</button>
+      <button onclick="sharePage('facebook')" class="btn px-4 text-sm bg-blue-700 hover:bg-blue-800 text-white"><i data-lucide="share-2" class="w-4 h-4"></i> Facebook</button>
+      <button onclick="sharePage('copy')" class="btn px-4 text-sm bg-slate-600 hover:bg-slate-700 text-white"><i data-lucide="link" class="w-4 h-4"></i> Copy Link</button>
+    </div>
+  </section>
+
+  <section id="generator" class="max-w-4xl mx-auto px-4 pb-12">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-lg p-6 md:p-8">
+      <h2 class="text-2xl font-bold mb-2 text-center">Generate your report</h2>
+      <p class="text-center text-sm text-slate-500 dark:text-slate-400 mb-6">Everything runs locally in your browser. Nothing is uploaded.</p>
+      <form id="reportForm" class="space-y-5">
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-medium mb-1" for="weekPicker">Week ending</label>
+            <input type="date" id="weekPicker" class="field">
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1" for="reporterName">Your name</label>
+            <input type="text" id="reporterName" placeholder="John Doe" class="field" autocomplete="name">
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1" for="accomplishments">Key accomplishments</label>
+          <textarea id="accomplishments" rows="4" class="field resize-y" placeholder="One item per line, for example:&#10;Completed module A&#10;Fixed 3 critical bugs"></textarea>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1" for="nextWeek">Plans for next week</label>
+          <textarea id="nextWeek" rows="4" class="field resize-y" placeholder="One item per line, for example:&#10;Begin module B development&#10;Sprint review meeting"></textarea>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1" for="blockers">Blockers and risks</label>
+          <textarea id="blockers" rows="3" class="field resize-y" placeholder="One item per line, for example:&#10;Waiting on API credentials from DevOps"></textarea>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1" for="templateSelect">Report template</label>
+          <select id="templateSelect" class="field">
+            <optgroup label="Format">
+              <option value="standard">Standard Summary</option>
+              <option value="detailed">Detailed Breakdown</option>
+              <option value="kanban">Kanban Style</option>
+              <option value="executive">Executive Brief</option>
+            </optgroup>
+            <optgroup label="By role">
+              <option value="engineering">Software Engineering</option>
+              <option value="sales">Sales</option>
+              <option value="marketing">Marketing</option>
+              <option value="design">Design</option>
+              <option value="project-management">Project Management</option>
+              <option value="general">General / Operations</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-medium mb-1" for="expansionLevel">Writing expansion</label>
+            <select id="expansionLevel" class="field">
+              <option value="standard">Professional (recommended)</option>
+              <option value="detailed">Detailed (adds impact notes)</option>
+              <option value="concise">Concise (light polish)</option>
+            </select>
+          </div>
+          <div class="flex items-end">
+            <label class="flex items-center gap-2 text-sm min-h-[46px] px-1 cursor-pointer">
+              <input type="checkbox" id="addSummary" checked class="w-4 h-4 accent-cyan-600">
+              Add opening summary and impact line
+            </label>
+          </div>
+        </div>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Short notes are rewritten into fuller sentences by local rules, not AI. Review the wording before sharing.</p>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button type="submit" class="btn flex-1 bg-brand hover:bg-cyan-700 text-white px-6"><i data-lucide="file-text" class="w-5 h-5"></i> Generate Report</button>
+          <button type="button" onclick="clearForm()" class="btn px-6 border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700">Clear Form</button>
+        </div>
+        <p id="formError" class="text-sm text-red-600 dark:text-red-400" role="alert" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="output" class="max-w-4xl mx-auto px-4 pb-12 hidden">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-lg p-6 md:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <h2 class="text-2xl font-bold">Your report</h2>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="copyReport()" class="btn px-3 text-sm text-brand border border-brand/40 hover:bg-cyan-50 dark:hover:bg-slate-700"><i data-lucide="copy" class="w-4 h-4"></i> Copy</button>
+          <button onclick="downloadReport()" class="btn px-3 text-sm text-brand border border-brand/40 hover:bg-cyan-50 dark:hover:bg-slate-700"><i data-lucide="download" class="w-4 h-4"></i> Download TXT</button>
+          <button onclick="window.print()" class="btn px-3 text-sm text-brand border border-brand/40 hover:bg-cyan-50 dark:hover:bg-slate-700"><i data-lucide="printer" class="w-4 h-4"></i> Print / PDF</button>
+        </div>
+      </div>
+      <pre id="reportContent" class="whitespace-pre-wrap break-words text-sm leading-relaxed bg-slate-50 dark:bg-slate-900 rounded-lg p-4 font-mono overflow-x-auto"></pre>
+      <p id="actionHint" class="text-xs text-slate-500 mt-2" role="status" hidden></p>
+    </div>
+  </section>
+
+  <section id="history" class="max-w-4xl mx-auto px-4 pb-12">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl shadow p-6 md:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <h2 class="text-xl font-bold flex items-center gap-2"><i data-lucide="history" class="w-5 h-5 text-brand"></i> Recent reports</h2>
+        <button onclick="clearHistory()" class="btn px-3 text-sm text-slate-500 hover:text-red-600"><i data-lucide="trash-2" class="w-4 h-4"></i> Clear history</button>
+      </div>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Saved only in this browser. Up to 10 reports.</p>
+      <ul id="historyList" class="space-y-2 text-sm"></ul>
+    </div>
+  </section>
+
+  <section id="features" class="max-w-6xl mx-auto px-4 pb-16">
+    <h2 class="text-3xl font-bold text-center mb-3">Why use our weekly report generator?</h2>
+    <p class="text-center text-slate-500 mb-10">Built for people who would rather do the work than write about it.</p>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-sm text-center">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-cyan-100 dark:bg-cyan-900 text-brand mb-4"><i data-lucide="zap" class="w-6 h-6"></i></div>
+        <h3 class="font-bold text-lg mb-2">Smart expansion</h3>
+        <p class="text-slate-600 dark:text-slate-400">Short notes become fuller, professional sentences with context and next steps, not raw copy-paste.</p>
+      </div>
+      <div class="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-sm text-center">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-400 mb-4"><i data-lucide="layout-template" class="w-6 h-6"></i></div>
+        <h3 class="font-bold text-lg mb-2">Templates by role</h3>
+        <p class="text-slate-600 dark:text-slate-400">Engineering, sales, marketing, design, project management, and general formats.</p>
+      </div>
+      <div class="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-sm text-center">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-400 mb-4"><i data-lucide="shield-check" class="w-6 h-6"></i></div>
+        <h3 class="font-bold text-lg mb-2">Private by design</h3>
+        <p class="text-slate-600 dark:text-slate-400">No account, no upload. Your notes stay in your browser and are never sent to a server.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="templates" class="max-w-6xl mx-auto px-4 pb-16">
+    <h2 class="text-3xl font-bold text-center mb-10">Best weekly report templates by role</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="bg-white dark:bg-slate-800 rounded-xl p-5 shadow-sm"><h3 class="font-semibold mb-2">Software engineering</h3><p class="text-sm text-slate-600 dark:text-slate-400">Completed work, code reviews, deployments, blockers, and next sprint.</p></div>
+      <div class="bg-white dark:bg-slate-800 rounded-xl p-5 shadow-sm"><h3 class="font-semibold mb-2">Sales</h3><p class="text-sm text-slate-600 dark:text-slate-400">Pipeline movement, closed deals, follow-ups, and next-week targets.</p></div>
+      <div class="bg-white dark:bg-slate-800 rounded-xl p-5 shadow-sm"><h3 class="font-semibold mb-2">Marketing</h3><p class="text-sm text-slate-600 dark:text-slate-400">Campaign results, content shipped, channel metrics, and upcoming tests.</p></div>
+      <div class="bg-white dark:bg-slate-800 rounded-xl p-5 shadow-sm"><h3 class="font-semibold mb-2">Design</h3><p class="text-sm text-slate-600 dark:text-slate-400">Deliverables, feedback received, design-system updates, and open questions.</p></div>
+      <div class="bg-white dark:bg-slate-800 rounded-xl p-5 shadow-sm"><h3 class="font-semibold mb-2">Project management</h3><p class="text-sm text-slate-600 dark:text-slate-400">Milestones, status by workstream, risks, decisions needed, and next steps.</p></div>
+      <div class="bg-white dark:bg-slate-800 rounded-xl p-5 shadow-sm"><h3 class="font-semibold mb-2">Executive brief</h3><p class="text-sm text-slate-600 dark:text-slate-400">Bottom line, progress overview, resource needs, and strategic risks.</p></div>
+    </div>
+  </section>
+
+  <section id="faq" class="max-w-4xl mx-auto px-4 pb-16">
+    <h2 class="text-3xl font-bold text-center mb-10">Frequently asked questions</h2>
+    <div class="space-y-4">
+      <details class="group bg-white dark:bg-slate-800 rounded-xl shadow-sm overflow-hidden">
+        <summary class="flex items-center justify-between p-5 cursor-pointer font-semibold"><span>Is this tool really free?</span><i data-lucide="chevron-down" class="w-5 h-5 transition-transform group-open:rotate-180"></i></summary>
+        <div class="px-5 pb-5 text-slate-600 dark:text-slate-400">Yes, 100% free with no registration required. The tool runs in your browser and is supported by ads.</div>
+      </details>
+      <details class="group bg-white dark:bg-slate-800 rounded-xl shadow-sm overflow-hidden">
+        <summary class="flex items-center justify-between p-5 cursor-pointer font-semibold"><span>Can I use this for my team?</span><i data-lucide="chevron-down" class="w-5 h-5 transition-transform group-open:rotate-180"></i></summary>
+        <div class="px-5 pb-5 text-slate-600 dark:text-slate-400">Yes. Choose a role template, generate one report per team member, and copy or download each report. Reports saved in history stay on this device.</div>
+      </details>
+      <details class="group bg-white dark:bg-slate-800 rounded-xl shadow-sm overflow-hidden">
+        <summary class="flex items-center justify-between p-5 cursor-pointer font-semibold"><span>What formats can I export to?</span><i data-lucide="chevron-down" class="w-5 h-5 transition-transform group-open:rotate-180"></i></summary>
+        <div class="px-5 pb-5 text-slate-600 dark:text-slate-400">Copy the report to your clipboard, download it as a plain text file, or print it to PDF using your browser. The formatting pastes cleanly into email and chat tools.</div>
+      </details>
+      <details class="group bg-white dark:bg-slate-800 rounded-xl shadow-sm overflow-hidden">
+        <summary class="flex items-center justify-between p-5 cursor-pointer font-semibold"><span>How does the writing expansion work?</span><i data-lucide="chevron-down" class="w-5 h-5 transition-transform group-open:rotate-180"></i></summary>
+        <div class="px-5 pb-5 text-slate-600 dark:text-slate-400">Local rules rewrite each short note into a fuller sentence with context and a next step. Nothing is sent to a server, and you can review or edit the wording before sharing.</div>
+      </details>
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 pb-16">
+    <div class="bg-gradient-to-br from-brand to-blue-600 rounded-2xl p-8 md:p-12 text-center text-white">
+      <h2 class="text-3xl font-bold mb-4">Learn weekly report best practices</h2>
+      <p class="mb-6 opacity-90 max-w-xl mx-auto">Read our blog for templates, examples, and strategies that make status updates useful instead of tedious.</p>
+      <a href="./blog/index.html" class="btn bg-white text-brand px-6 hover:bg-slate-100"><i data-lucide="book-open" class="w-5 h-5"></i> Read the Blog</a>
+    </div>
+  </section>
+
+  <footer class="border-t border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 mt-12">
+    <div class="max-w-6xl mx-auto px-4 py-8 text-center text-sm text-slate-500 dark:text-slate-400 space-y-2">
+      <p>&copy; 2026 Weekly Report Generator. Free to use.</p>
+      <p class="flex flex-wrap justify-center gap-x-4 gap-y-1">
+        <a href="./index.html" class="hover:text-brand">Home</a>
+        <a href="./about.html" class="hover:text-brand">About</a>
+        <a href="./faq.html" class="hover:text-brand">FAQ</a>
+        <a href="./contact.html" class="hover:text-brand">Contact</a>
+        <a href="./privacy.html" class="hover:text-brand">Privacy</a>
+        <a href="./terms.html" class="hover:text-brand">Terms</a>
+        <a href="./blog/index.html" class="hover:text-brand">Blog</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    function renderIcons() { if (window.lucide) { try { lucide.createIcons(); } catch (e) {} } }
+    renderIcons();
+
+    function toggleTheme() {
+      var root = document.documentElement;
+      var dark = !root.classList.contains('dark');
+      root.classList.toggle('dark', dark);
+      root.setAttribute('data-theme', dark ? 'dark' : 'light');
+      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+      renderIcons();
+    }
+
+    var templates = {
+      standard: { title: 'Weekly Status Report', sections: ['Summary', 'Accomplishments This Week', 'Plan for Next Week', 'Blockers & Risks'] },
+      detailed: { title: 'Detailed Weekly Report', sections: ['Overview', 'Tasks Completed', 'Work in Progress', 'Upcoming Plans', 'Issues & Risks', 'Metrics & KPIs'] },
+      kanban: { title: 'Kanban-Style Weekly Report', sections: ['Done', 'In Progress', 'To Do', 'Blocked'] },
+      executive: { title: 'Executive Brief', sections: ['Bottom Line Up Front', 'Progress Overview', 'Resource Needs', 'Strategic Risks'] },
+      engineering: { title: 'Engineering Weekly Report', sections: ['Shipped This Week', 'Code Reviews & Quality', 'In Progress', 'Next Sprint', 'Blockers & Risks'] },
+      sales: { title: 'Sales Weekly Report', sections: ['Deals Closed', 'Pipeline Updates', 'Follow-Ups', 'Next Week Targets', 'Blockers'] },
+      marketing: { title: 'Marketing Weekly Report', sections: ['Campaigns Shipped', 'Channel Results', 'Content Published', 'Next Week Tests', 'Blockers'] },
+      design: { title: 'Design Weekly Report', sections: ['Deliverables', 'Feedback Received', 'Design System Updates', 'Next Week', 'Open Questions'] },
+      'project-management': { title: 'Project Management Weekly Report', sections: ['Milestones Reached', 'Status by Workstream', 'Decisions Needed', 'Risks & Mitigations', 'Next Steps'] },
+      general: { title: 'Weekly Status Report', sections: ['Summary', 'Accomplishments This Week', 'Plan for Next Week', 'Blockers & Risks'] }
+    };
+
+    function lines(value) {
+      return String(value || '').split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+    }
+
+    var roleContext = {
+      engineering: { label: 'engineering', domain: 'the delivery schedule' },
+      sales: { label: 'sales', domain: 'the sales pipeline' },
+      marketing: { label: 'marketing', domain: 'the campaign plan' },
+      design: { label: 'design', domain: 'the design handoff' },
+      'project-management': { label: 'project management', domain: 'the delivery plan' },
+      general: { label: 'operations', domain: 'the team plan' },
+      standard: { label: 'weekly', domain: 'the team plan' },
+      detailed: { label: 'weekly', domain: 'the team plan' },
+      kanban: { label: 'weekly', domain: 'the team plan' },
+      executive: { label: 'weekly', domain: 'the delivery plan' }
+    };
+
+    function contextFor(data) {
+      return roleContext[data.template] || roleContext.standard;
+    }
+
+    function cleanItem(raw) {
+      var text = String(raw || '').replace(/^[\s\-*•\d.)\]]+/, '').replace(/\s+/g, ' ').trim().replace(/[.!?;]+$/, '');
+      if (!text) return '';
+      return text.charAt(0).toUpperCase() + text.slice(1);
+    }
+
+    function stripLeadingVerb(text) {
+      var subject = text.replace(/^(completed|finished|delivered|shipped|launched|released|deployed|published|fixed|resolved|reviewed|tested|validated|verified|checked|wrote|drafted|documented|updated|designed|begin|started|develop|implement|build|attend|joined|participated in|waiting on|blocked by|working on|in progress|ongoing)\s+/i, '').trim();
+      return subject || text;
+    }
+
+    function expandItem(raw, kind, level, ctx, idx) {
+      var text = cleanItem(raw);
+      if (!text) return '';
+      var lower = text.toLowerCase();
+      var subject = stripLeadingVerb(text);
+      if (level === 'concise') {
+        if (kind === 'next') return 'Next: ' + text + '.';
+        if (kind === 'block') return 'Blocker: ' + text + '.';
+        return 'Done: ' + text + '.';
+      }
+      var sentence;
+      if (kind === 'block') {
+        if (/waiting on|blocked by|need|missing|delay|depend/.test(lower)) sentence = 'Flagged a dependency on ' + subject + '. Proposed next step: agree on an owner and a resolution date.';
+        else sentence = 'Flagged ' + subject + '. Proposed next step: agree on an owner and a resolution date so the work is not held up indefinitely.';
+      } else if (kind === 'next') {
+        if (/meeting|sync|standup|call|demo/.test(lower)) sentence = 'Plan to take part in ' + subject + ' and capture decisions and owners before the week ends.';
+        else if (/review|check|verify|audit|test/.test(lower)) sentence = 'Plan to review ' + subject + ' and close out any open items that come up.';
+        else if (/begin|start|build|develop|implement|launch|roll out/.test(lower)) sentence = 'Plan to move ' + subject + ' into active work and share progress at the next check-in.';
+        else sentence = 'Plan to advance ' + subject + ' and report the outcome at the next update.';
+      } else {
+        if (/working on|in progress|ongoing|wip|continue/.test(lower)) sentence = 'Continued ' + subject + ', which stays on the active list for the next check-in.';
+        else if (/fix|bug|issue|error|defect|patch/.test(lower)) sentence = 'Resolved ' + subject + ', removing a source of friction from the current workstream and making the next handoff clearer.';
+        else if (/complet|finish|deliver|ship|launch|releas|deploy|publish/.test(lower)) sentence = 'Delivered ' + subject + ', bringing the work to a shareable state and clearing it from the active backlog.';
+        else if (/review|feedback/.test(lower)) sentence = 'Reviewed ' + subject + ' and captured the decisions needed to keep the work moving.';
+        else if (/test|validat|verif|check/.test(lower)) sentence = 'Validated ' + subject + ' and recorded the outcome so the team can build on it with confidence.';
+        else if (/meeting|discuss|sync|call|standup/.test(lower)) sentence = 'Joined ' + subject + ' and turned the discussion into concrete follow-ups.';
+        else if (/writ|document|draft|design|update/.test(lower)) sentence = 'Prepared ' + subject + ', giving the team a clear reference for the next step.';
+        else sentence = 'Moved ' + subject + ' forward and brought it to a clear stopping point for the week.';
+      }
+      if (level === 'detailed') {
+        var impacts = kind === 'next'
+          ? [' Doing so reduces uncertainty in ' + ctx.domain + ' for the coming week.', ' Having this planned makes the next check-in more focused.', ' It gives the team a clear expectation for the days ahead.']
+          : kind === 'block'
+            ? [' Until then, downstream work in ' + ctx.domain + ' may slip.', ' Resolving it early protects the rest of the week.', ' A clear owner would stop this from becoming a recurring delay.']
+            : [' This keeps ' + ctx.domain + ' visible and gives reviewers a reliable status signal.', ' The result gives the team a clearer baseline for the next check-in.', ' It reduces ambiguity for anyone picking up the follow-up work.'];
+        sentence += impacts[(idx || 0) % impacts.length];
+      }
+      return sentence;
+    }
+
+    function expandedList(rawItems, kind, level, ctx, fallback) {
+      var items = lines(rawItems).map(function (item, i) { return expandItem(item, kind, level, ctx, i); }).filter(Boolean);
+      if (!items.length) return fallback + '\n';
+      return items.map(function (item) { return '- ' + item; }).join('\n') + '\n';
+    }
+
+    function summaryBlock(ctx, accCount, nextCount, blockCount, level) {
+      var text = 'This week focused on ' + ctx.label + ' work: ' + accCount + ' items were carried to a useful stopping point, ' + nextCount + ' priorities are queued for next week, and ';
+      text += blockCount === 1 ? '1 open item is tracked below.\n' : blockCount ? blockCount + ' open items are tracked below.\n' : 'no open blockers were reported.\n';
+      if (level !== 'concise') text += 'Overall impact: these updates keep ' + ctx.domain + ' visible and give reviewers a clear basis for decisions.\n';
+      return text;
+    }
+
+    function buildReport(data) {
+      var tmpl = templates[data.template] || templates.standard;
+      var ctx = contextFor(data);
+      var level = data.expansion || 'standard';
+      var accCount = lines(data.accomplishments).length;
+      var nextCount = lines(data.nextWeek).length;
+      var blockCount = lines(data.blockers).length;
+      var week = data.week ? 'Week ending ' + data.week : 'Week not specified';
+      var report = tmpl.title + '\nReporter: ' + data.name + '\n' + week + '\nGenerated: ' + new Date().toLocaleString() + '\n' + '='.repeat(50) + '\n\n';
+      if (data.addSummary !== false) report += 'EXECUTIVE SUMMARY\n' + summaryBlock(ctx, accCount, nextCount, blockCount, level) + '\n';
+      var usedDone = {};
+      var usedNext = {};
+      function selectDone(filter) {
+        return lines(data.accomplishments).filter(function (item, i) {
+          if (usedDone[i]) return false;
+          var t = item.toLowerCase();
+          if (!filter || filter(t)) { usedDone[i] = true; return true; }
+          return false;
+        });
+      }
+      function selectNext() {
+        return lines(data.nextWeek).filter(function (item, i) {
+          if (usedNext[i]) return false;
+          usedNext[i] = true;
+          return true;
+        });
+      }
+      var impactCounter = 0;
+      function renderItems(items, kind, fallback) {
+        if (!items.length) return fallback + '\n';
+        return items.map(function (item) { return '- ' + expandItem(item, kind, level, ctx, impactCounter++); }).join('\n') + '\n';
+      }
+      tmpl.sections.forEach(function (sec) {
+        var lower = sec.toLowerCase();
+        var body;
+        if (/bottom line|overview|summary/.test(lower)) body = data.addSummary !== false ? 'See the executive summary above.\n' : summaryBlock(ctx, accCount, nextCount, blockCount, level);
+        else if (/done|shipped|closed|deliverables|accomplishments|milestones|complet/.test(lower)) body = renderItems(selectDone(function (t) { return !/review|test|validat|working on|in progress|ongoing/.test(t); }), 'done', 'No items recorded.');
+        else if (/review|quality|feedback|system|pipeline/.test(lower)) body = renderItems(selectDone(function (t) { return /review|test|validat|feedback|quality/.test(t); }), 'done', 'No separate review items were recorded.');
+        else if (/progress|in progress|work in/.test(lower)) body = renderItems(selectDone(function (t) { return /working on|in progress|ongoing|wip|continue/.test(t); }), 'done', 'No separate in-progress items were recorded.');
+        else if (/next|plan|target|sprint|steps|upcoming|follow/.test(lower)) body = renderItems(selectNext(), 'next', 'No plans recorded.');
+        else if (/block|risk|issue|question|decision|mitigation/.test(lower)) body = renderItems(lines(data.blockers), 'block', 'None reported.');
+        else if (/result|metric|channel|content|campaign/.test(lower)) body = renderItems([], 'done', 'No separate metrics were recorded.');
+        else body = renderItems(selectDone(), 'done', 'No items recorded.');
+        report += sec.toUpperCase() + '\n' + body + '\n';
+      });
+      return report;
+    }
+
+    function readForm() {
+      return {
+        week: document.getElementById('weekPicker').value,
+        name: document.getElementById('reporterName').value.trim() || 'Anonymous',
+        accomplishments: document.getElementById('accomplishments').value,
+        nextWeek: document.getElementById('nextWeek').value,
+        blockers: document.getElementById('blockers').value,
+        template: document.getElementById('templateSelect').value,
+        expansion: document.getElementById('expansionLevel').value,
+        addSummary: document.getElementById('addSummary').checked
+      };
+    }
+
+    function fillForm(data) {
+      document.getElementById('weekPicker').value = data.week || '';
+      document.getElementById('reporterName').value = data.name === 'Anonymous' ? '' : data.name;
+      document.getElementById('accomplishments').value = data.accomplishments || '';
+      document.getElementById('nextWeek').value = data.nextWeek || '';
+      document.getElementById('blockers').value = data.blockers || '';
+      document.getElementById('templateSelect').value = data.template || 'standard';
+      document.getElementById('expansionLevel').value = data.expansion || 'standard';
+      document.getElementById('addSummary').checked = data.addSummary !== false;
+    }
+
+    function clearForm() {
+      document.getElementById('reportForm').reset();
+      document.getElementById('formError').hidden = true;
+    }
+
+    function getHistory() {
+      try { return JSON.parse(localStorage.getItem('wrg_history') || '[]'); } catch (e) { return []; }
+    }
+
+    function saveHistory(data, report) {
+      try {
+        var list = getHistory();
+        list.unshift({ savedAt: new Date().toISOString(), data: data, report: report });
+        localStorage.setItem('wrg_history', JSON.stringify(list.slice(0, 10)));
+        renderHistory();
+      } catch (e) {}
+    }
+
+    function renderHistory() {
+      var list = document.getElementById('historyList');
+      var items = getHistory();
+      list.textContent = '';
+      if (!items.length) {
+        var li = document.createElement('li');
+        li.className = 'text-slate-500';
+        li.textContent = 'No saved reports yet. Generate a report to see it here.';
+        list.appendChild(li);
+        return;
+      }
+      items.forEach(function (item, index) {
+        var li = document.createElement('li');
+        li.className = 'flex flex-wrap items-center justify-between gap-2 bg-slate-50 dark:bg-slate-900 rounded-lg p-3';
+        var label = document.createElement('span');
+        var date = new Date(item.savedAt);
+        label.textContent = item.data.name + ' - ' + (isNaN(date.getTime()) ? 'saved report' : date.toLocaleString());
+        var actions = document.createElement('span');
+        actions.className = 'flex gap-3';
+        var load = document.createElement('button');
+        load.type = 'button';
+        load.className = 'text-brand hover:underline';
+        load.textContent = 'Load';
+        load.onclick = function () { fillForm(item.data); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+        var del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'text-red-600 hover:underline';
+        del.textContent = 'Delete';
+        del.onclick = function () {
+          var current = getHistory();
+          current.splice(index, 1);
+          localStorage.setItem('wrg_history', JSON.stringify(current));
+          renderHistory();
+        };
+        actions.appendChild(load);
+        actions.appendChild(del);
+        li.appendChild(label);
+        li.appendChild(actions);
+        list.appendChild(li);
+      });
+    }
+
+    function clearHistory() {
+      try { localStorage.removeItem('wrg_history'); } catch (e) {}
+      renderHistory();
+    }
+
+    function hint(message) {
+      var el = document.getElementById('actionHint');
+      el.textContent = message;
+      el.hidden = false;
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+      return new Promise(function (resolve, reject) {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        try {
+          var ok = document.execCommand('copy');
+          ok ? resolve() : reject(new Error('copy failed'));
+        } catch (e) { reject(e); }
+        document.body.removeChild(area);
+      });
+    }
+
+    function copyReport() {
+      copyText(document.getElementById('reportContent').textContent)
+        .then(function () { hint('Report copied to clipboard.'); })
+        .catch(function () { hint('Copy failed. Select the report text and copy it manually.'); });
+    }
+
+    function downloadReport() {
+      var text = document.getElementById('reportContent').textContent;
+      var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'weekly-report.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      hint('TXT file downloaded.');
+    }
+
+    function sharePage(platform) {
+      var url = encodeURIComponent(window.location.href);
+      var title = encodeURIComponent('Weekly Report Generator - save hours on status reports');
+      if (platform === 'twitter') window.open('https://twitter.com/intent/tweet?text=' + title + '&url=' + url, '_blank', 'noopener');
+      else if (platform === 'facebook') window.open('https://www.facebook.com/sharer/sharer.php?u=' + url, '_blank', 'noopener');
+      else if (platform === 'copy') copyText(window.location.href).then(function () { hint('Page link copied.'); }).catch(function () { hint('Copy failed. Copy the link from the address bar.'); });
+    }
+
+    document.getElementById('reportForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      var error = document.getElementById('formError');
+      var data = readForm();
+      if (!lines(data.accomplishments).length && !lines(data.nextWeek).length) {
+        error.textContent = 'Add at least one accomplishment or one next-week plan.';
+        error.hidden = false;
+        return;
+      }
+      error.hidden = true;
+      var report = buildReport(data);
+      document.getElementById('reportContent').textContent = report;
+      document.getElementById('output').classList.remove('hidden');
+      document.getElementById('actionHint').hidden = true;
+      saveHistory(data, report);
+      document.getElementById('output').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    renderHistory();
+    renderIcons();
+  </script>
+</body>
+</html>
