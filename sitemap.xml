@@ -1,17 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://weekly-report-generator.254731104.workers.dev</loc><priority>1.0</priority></url>
-  <url><loc>https://weekly-report-generator.254731104.workers.dev/about.html</loc><priority>0.6</priority></url>
-  <url><loc>https://weekly-report-generator.254731104.workers.dev/contact.html</loc><priority>0.6</priority></url>
-  <url><loc>https://weekly-report-generator.254731104.workers.dev/privacy.html</loc><priority>0.6</priority></url>
-  <url><loc>https://weekly-report-generator.254731104.workers.dev/terms.html</loc><priority>0.6</priority></url>
-  <url><loc>https://weekly-report-generator.254731104.workers.dev/faq.html</loc><priority>0.7</priority></url>
-  <url><loc>https://weekly-report-generator.254731104.workers.dev/blog/</loc><priority>0.8</priority></url>
-  <url><loc>https://weekly-report-generator.254731104.workers.dev/blog/how-to-write-effective-weekly-status-reports.html</loc><priority>0.7</priority></url>
-  <url><loc>https://weekly-report-generator.254731104.workers.dev/blog/weekly-report-templates-for-every-team.html</loc><priority>0.7</priority></url>
-  <url><loc>https://weekly-report-generator.254731104.workers.dev/blog/why-daily-standups-lead-to-better-weekly-reports.html</loc><priority>0.7</priority></url>
-  <url><loc>https://weekly-report-generator.254731104.workers.dev/blog/automating-your-weekly-report-saving-hours-each-week.html</loc><priority>0.7</priority></url>
-  <url><loc>https://weekly-report-generator.254731104.workers.dev/blog/weekly-report-best-practices-for-remote-teams.html</loc><priority>0.7</priority></url>
-  <url><loc>https://weekly-report-generator.254731104.workers.dev/blog/how-managers-can-get-more-out-of-weekly-reports.html</loc><priority>0.7</priority></url>
-  <url><loc>https://weekly-report-generator.254731104.workers.dev/blog/reducing-meeting-load-with-better-weekly-reports.html</loc><priority>0.7</priority></url>
+<url><loc>https://weekly-report-generator.254731104.workers.dev</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://weekly-report-generator.254731104.workers.dev/about.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://weekly-report-generator.254731104.workers.dev/blog/automating-your-weekly-report-saving-hours-each-week.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://weekly-report-generator.254731104.workers.dev/blog/how-managers-can-get-more-out-of-weekly-reports.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://weekly-report-generator.254731104.workers.dev/blog/how-to-write-effective-weekly-status-reports.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://weekly-report-generator.254731104.workers.dev/blog/index.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://weekly-report-generator.254731104.workers.dev/blog/reducing-meeting-load-with-better-weekly-reports.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://weekly-report-generator.254731104.workers.dev/blog/weekly-report-best-practices-for-remote-teams.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://weekly-report-generator.254731104.workers.dev/blog/weekly-report-templates-for-every-team.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://weekly-report-generator.254731104.workers.dev/blog/why-daily-standups-lead-to-better-weekly-reports.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://weekly-report-generator.254731104.workers.dev/contact.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://weekly-report-generator.254731104.workers.dev/faq.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://weekly-report-generator.254731104.workers.dev/index.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://weekly-report-generator.254731104.workers.dev/privacy.html</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://weekly-report-generator.254731104.workers.dev/terms.html</loc><lastmod>2026-12-04</lastmod></url>
 </urlset>
